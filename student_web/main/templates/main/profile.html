@@ -1,0 +1,49 @@
+{% extends 'main/base.html' %}
+
+{% block title %}My Profile | Student Management{% endblock %}
+
+{% block content %}
+    <section class="page-heading">
+        <div><p class="eyebrow">Account settings</p><h1>My profile</h1><p>Keep your sign-in details and recovery email up to date.</p></div>
+    </section>
+
+    <div class="settings-grid">
+        <section class="panel settings-panel">
+            <div class="settings-heading">
+                <span class="settings-icon blue">◎</span>
+                <div><h2>Profile information</h2><p>Update the username and email for your account.</p></div>
+            </div>
+            <form method="post" class="record-form settings-form">
+                {% csrf_token %}
+                {% for field in profile_form %}
+                    <div class="field-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                {% endfor %}
+                <div class="form-actions"><button class="button button-primary" type="submit" name="save_profile">Save profile</button></div>
+            </form>
+        </section>
+
+        <section class="panel settings-panel">
+            <div class="settings-heading">
+                <span class="settings-icon purple">⌑</span>
+                <div><h2>Change password</h2><p>Choose a password you haven’t used before.</p></div>
+            </div>
+            <form method="post" class="record-form settings-form">
+                {% csrf_token %}
+                {% for field in password_form %}
+                    <div class="field-group">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.help_text %}<small class="field-help">{{ field.help_text|safe }}</small>{% endif %}
+                        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                {% endfor %}
+                <div class="form-actions"><button class="button button-primary" type="submit" name="change_password">Update password</button></div>
+            </form>
+            <a class="forgot-password-link" href="{% url 'password-reset-request' %}">Forgot your password? Recover it by email</a>
+        </section>
+    </div>
+{% endblock %}

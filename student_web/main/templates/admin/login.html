@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ff">
+    <title>Sign in | Student Management</title>
+    <link rel="stylesheet" href="{% static 'main/css/student_manager.css' %}">
+</head>
+<body class="login-page">
+    <main class="login-layout">
+        <section class="login-card" aria-labelledby="login-title">
+            <a class="brand login-brand" href="{% url 'dashboard' %}">
+                <span class="brand-mark">SMS</span>
+                <span><strong>Student Management</strong><small>Your school, in sync.</small></span>
+            </a>
+
+            <div class="login-intro">
+                <p class="eyebrow">Admin workspace</p>
+                <h1 id="login-title">Welcome back</h1>
+                <p>Sign in to keep your student community moving forward.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}<div class="login-alert" role="status">{{ message }}</div>{% endfor %}
+            {% endif %}
+            {% if form.errors %}
+                <div class="login-alert" role="alert">Those details didn’t match an administrator account. Please try again.</div>
+            {% endif %}
+            {% if user.is_authenticated %}
+                <div class="login-alert" role="alert">You’re signed in, but this account doesn’t have access to the admin workspace.</div>
+            {% endif %}
+
+            <form action="{{ app_path }}" method="post" id="login-form" class="login-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <div class="login-field">
+                    {{ form.username.label_tag }}
+                    {{ form.username }}
+                    {{ form.username.errors }}
+                </div>
+                <div class="login-field">
+                    {{ form.password.label_tag }}
+                    {{ form.password }}
+                    {{ form.password.errors }}
+                </div>
+                <button class="button button-primary login-submit" type="submit">
+                    <span>Sign in to dashboard</span><span aria-hidden="true">→</span>
+                </button>
+            </form>
+            <a class="forgot-password-link" href="{% url 'password-reset-request' %}">Forgot your password?</a>
+            <p class="login-footnote"><span aria-hidden="true">✦</span> A calm space to manage a brighter future.</p>
+        </section>
+        <aside class="login-aside" aria-label="Student management welcome">
+            <div class="login-orbit orbit-one"></div>
+            <div class="login-orbit orbit-two"></div>
+            <div class="login-aside-content">
+                <span class="aside-kicker">A little more organized</span>
+                <div class="aside-icon" aria-hidden="true">✦</div>
+                <h2>Make room for<br>great learning.</h2>
+                <p>Keep student records, courses, and everyday school tasks together in one welcoming workspace.</p>
+                <div class="aside-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+        </aside>
+    </main>
+    <script defer src="{% static 'main/js/interactions.js' %}"></script>
+</body>
+</html>

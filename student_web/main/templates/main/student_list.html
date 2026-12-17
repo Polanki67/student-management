@@ -1,0 +1,58 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Students | Student Management{% endblock %}
+
+{% block content %}
+    <section class="page-heading">
+        <div><p class="eyebrow">Records</p><h1>Students</h1><p>Browse, search, and manage student records.</p></div>
+        <a class="button button-primary" href="{% url 'student-add' %}">＋ Add Student</a>
+    </section>
+
+    <section class="panel">
+        <form class="table-toolbar" method="get">
+            <label class="search-field">
+                <span>⌕</span>
+                <input type="search" name="q" value="{{ search_query }}" placeholder="Search name or email">
+            </label>
+            <select name="status" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="active" {% if selected_status == 'active' %}selected{% endif %}>Active</option>
+                <option value="inactive" {% if selected_status == 'inactive' %}selected{% endif %}>Inactive</option>
+            </select>
+            <button class="button button-secondary" type="submit">Search</button>
+            {% if search_query or selected_status %}<a class="clear-link" href="{% url 'student-list' %}">Clear</a>{% endif %}
+        </form>
+
+        {% if students %}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Student</th><th>Email</th><th>Phone</th><th>Courses</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        {% for student in students %}
+                            <tr>
+                                <td><div class="student-cell"><span class="avatar">{{ student.first_name|first|upper }}{{ student.last_name|first|upper }}</span><strong>{{ student.full_name }}</strong></div></td>
+                                <td>{{ student.email }}</td>
+                                <td>{{ student.phone|default:"—" }}</td>
+                                <td>
+                                    {% for course in student.courses.all %}
+                                        <span class="course-chip">{{ course.name }}</span>
+                                    {% empty %}
+                                        <span class="muted">No courses</span>
+                                    {% endfor %}
+                                </td>
+                                <td><span class="status-badge {{ student.status }}">{{ student.get_status_display }}</span></td>
+                                <td><div class="row-actions">
+                                    <a class="action-link" href="{% url 'student-edit' student.pk %}">Edit</a>
+                                    <a class="action-link danger-link" href="{% url 'student-delete' student.pk %}">Delete</a>
+                                </div></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="result-count">{{ students|length }} student{{ students|length|pluralize }} shown</p>
+        {% else %}
+            <div class="empty-note">No students found. <a href="{% url 'student-add' %}">Add a student</a> or adjust your search.</div>
+        {% endif %}
+    </section>
+{% endblock %}

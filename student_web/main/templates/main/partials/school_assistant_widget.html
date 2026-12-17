@@ -1,0 +1,36 @@
+<aside class="school-assistant" data-endpoint="{% url 'school-assistant' %}">
+    <section class="school-assistant-panel" id="school-assistant-panel" aria-labelledby="school-assistant-title" hidden>
+        <header class="school-assistant-header">
+            <span class="school-assistant-mark" aria-hidden="true">✦</span>
+            <div>
+                <h2 id="school-assistant-title">School Assistant</h2>
+                <p>Answers from your live school records</p>
+            </div>
+            <button class="assistant-close" type="button" aria-label="Close assistant">×</button>
+        </header>
+        <div class="school-chat-messages" id="school-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+            <div class="chat-row assistant-row">
+                <div class="chat-bubble assistant-bubble">
+                    Ask me about learners or courses. I look up answers in your local database, so I won’t guess.
+                </div>
+            </div>
+        </div>
+        <div class="assistant-suggestions" aria-label="Try asking">
+            <button type="button">Find active learners</button>
+            <button type="button">How many students?</button>
+            <button type="button">List courses</button>
+        </div>
+        <form class="school-chat-form" id="school-chat-form" method="post">
+            {% csrf_token %}
+            <label class="visually-hidden" for="school-chat-input">Ask about learners or courses</label>
+            <input id="school-chat-input" name="message" type="text" maxlength="300" autocomplete="off" placeholder="Ask about learners or courses…" required>
+            <button class="chat-send-button" type="submit" aria-label="Send question">↑</button>
+        </form>
+        <p class="assistant-privacy-note">Private to your school · answers use current records</p>
+    </section>
+    <button class="assistant-launcher" type="button" aria-label="Open school assistant" aria-controls="school-assistant-panel" aria-expanded="false">
+        <span class="assistant-launcher-icon" aria-hidden="true">✦</span>
+        <span class="assistant-launcher-label">Ask School Assistant</span>
+        <span class="assistant-launcher-dot" aria-hidden="true"></span>
+    </button>
+</aside>

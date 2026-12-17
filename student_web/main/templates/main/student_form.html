@@ -1,0 +1,28 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{% if object %}Edit Student{% else %}Add Student{% endif %} | Student Management{% endblock %}
+
+{% block content %}
+    <section class="form-panel panel">
+        <a class="back-link" href="{% url 'student-list' %}">← Back to students</a>
+        <p class="eyebrow">Student record</p>
+        <h1>{% if object %}Update student{% else %}Add a new student{% endif %}</h1>
+        <p class="form-description">Enter the student’s details and select one or more courses.</p>
+        <form method="post" class="record-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <div class="field-group {% if field.name == 'courses' %}courses-field{% endif %}">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<small class="field-help">{{ field.help_text }}</small>{% endif %}
+                    {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                </div>
+            {% endfor %}
+            <div class="form-actions">
+                <button class="button button-primary" type="submit">{% if object %}Save Changes{% else %}Save Student{% endif %}</button>
+                <a class="button button-secondary" href="{% url 'student-list' %}">Cancel</a>
+            </div>
+        </form>
+    </section>
+{% endblock %}

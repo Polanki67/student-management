@@ -1,0 +1,30 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Courses | Student Management{% endblock %}
+
+{% block content %}
+    <section class="page-heading">
+        <div><p class="eyebrow">Learning programs</p><h1>Courses</h1><p>Create courses and see student enrollments.</p></div>
+        <a class="button button-primary" href="{% url 'course-add' %}">＋ Add Course</a>
+    </section>
+
+    <section class="course-grid">
+        {% for course in courses %}
+            <article class="course-card panel">
+                <span class="course-icon">▣</span>
+                {% if course.code %}<span class="course-code">{{ course.code }}</span>{% endif %}
+                <h2>{{ course.name }}</h2>
+                <p>{{ course.description|default:"No course description added." }}</p>
+                <div class="course-card-footer">
+                    <span>{{ course.students.count }} student{{ course.students.count|pluralize }}</span>
+                    <div class="row-actions">
+                        <a class="action-link" href="{% url 'course-edit' course.pk %}">Edit</a>
+                        <a class="action-link danger-link" href="{% url 'course-delete' course.pk %}">Delete</a>
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <section class="empty-note panel">No courses yet. <a href="{% url 'course-add' %}">Add your first course</a>.</section>
+        {% endfor %}
+    </section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static admin_filters %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'main/css/admin_dashboard.css' %}" {% csp_nonce_attr %}><link rel="stylesheet" href="{% static 'main/css/school_assistant.css' %}" {% csp_nonce_attr %}>{% endblock %}
+
+{% block coltype %}colMS{% endblock %}
+{% block bodyclass %}{{ block.super }} dashboard sms-admin-dashboard-page{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block welcome-msg %}
+    <span class="admin-user-label">{% translate 'Welcome back' %}, <strong>{% firstof user.get_short_name user.get_username %}</strong></span>
+{% endblock %}
+
+{% block userlinks %}
+    {% if site_url %}<a class="admin-top-link" href="{{ site_url }}">{% translate 'View site' %}</a>{% endif %}
+    <a class="admin-top-link" href="{% url 'profile' %}">{% translate 'Profile' %}</a>
+    <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+        {% csrf_token %}
+        <button class="admin-top-link admin-signout" type="submit">{% translate 'Log out' %}</button>
+    </form>
+    {% include "admin/color_theme_toggle.html" %}
+{% endblock %}
+
+{% block content %}
+<div id="content-main" class="app-list sms-admin-app-list">
+    <section class="admin-welcome-panel">
+        <div class="admin-welcome-copy">
+            <p class="admin-eyebrow">{% translate 'Admin workspace' %}</p>
+            <h1>{% blocktranslate with name=user.get_short_name|default:user.get_username %}Welcome back, {{ name }}{% endblocktranslate %}</h1>
+            <p>{% translate 'Your school overview, student records, and course tools are all in one place.' %}</p>
+            <a class="admin-dashboard-link" href="{% url 'dashboard' %}">
+                {% translate 'Open student dashboard' %}<span aria-hidden="true">→</span>
+            </a>
+        </div>
+        <div class="admin-welcome-art" aria-hidden="true">
+            <span class="welcome-orbit welcome-orbit-one"></span>
+            <span class="welcome-orbit welcome-orbit-two"></span>
+            <span class="welcome-spark">✦</span>
+            <span class="welcome-art-label">SMS</span>
+        </div>
+    </section>
+
+    <div class="admin-section-intro">
+        <div>
+            <p class="admin-eyebrow">{% translate 'Manage your school' %}</p>
+            <h2>{% translate 'Your workspace' %}</h2>
+        </div>
+        <p>{% translate 'Choose a section to view, add, or update records.' %}</p>
+    </div>
+
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+{% endblock %}
+
+{% block extrabody %}{{ block.super }}
+{% include 'main/partials/school_assistant_widget.html' %}
+<script defer src="{% static 'main/js/school_assistant.js' %}" {% csp_nonce_attr %}></script>
+{% endblock %}
+
+{% block sidebar %}
+<div id="content-related">
+    <div class="module" id="recent-actions-module">
+        <div class="recent-actions-heading">
+            <span class="recent-actions-icon" aria-hidden="true">✦</span>
+            <div>
+                <h2>{% translate 'Recent actions' %}</h2>
+                <p>{% translate 'A quick look at your activity' %}</p>
+            </div>
+        </div>
+        <h3>{% translate 'My actions' %}</h3>
+        {% load log %}
+        {% get_admin_log 10 as admin_log for_user user %}
+        {% if not admin_log %}
+            <p class="recent-actions-empty">{% translate 'None available' %}</p>
+        {% else %}
+            <ul class="actionlist">
+                {% for entry in admin_log %}
+                    <li class="{% if entry.is_addition %}addlink{% endif %}{% if entry.is_change %}changelink{% endif %}{% if entry.is_deletion %}deletelink{% endif %}">
+                        <span class="visually-hidden">{% if entry.is_addition %}{% translate 'Added:' %}{% elif entry.is_change %}{% translate 'Changed:' %}{% elif entry.is_deletion %}{% translate 'Deleted:' %}{% endif %}</span>
+                        {% if entry.is_deletion or not entry.get_admin_url %}
+                            {{ entry.object_repr|to_object_display_value }}
+                        {% else %}
+                            <a href="{{ entry.get_admin_url }}">{{ entry.object_repr|to_object_display_value }}</a>
+                        {% endif %}
+                        <span class="recent-action-type">
+                            {% if entry.content_type %}
+                                {% filter capfirst %}{{ entry.content_type.name }}{% endfilter %}
+                            {% else %}
+                                {% translate 'Unknown content' %}
+                            {% endif %}
+                        </span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

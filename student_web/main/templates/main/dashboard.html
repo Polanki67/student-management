@@ -1,0 +1,93 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Dashboard | Student Management{% endblock %}
+
+{% block content %}
+    <section class="welcome-banner">
+        <span class="welcome-icon">⚑</span>
+        <div>
+            <p class="eyebrow">Admin dashboard</p>
+            <h1>Student Management System</h1>
+            <p>Welcome back, {{ request.user.get_short_name|default:request.user.username }}. Here’s your dashboard overview.</p>
+        </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Student statistics">
+        <article class="stat-card">
+            <span class="stat-icon blue">♙</span>
+            <p>Total Students</p>
+            <strong>{{ total_students }}</strong>
+            <small>Registered students</small>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon green">↗</span>
+            <p>Active Students</p>
+            <strong>{{ active_students }}</strong>
+            <small>{% if total_students %}{% widthratio active_students total_students 100 %}% of total{% else %}No students yet{% endif %}</small>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon red">♧</span>
+            <p>Inactive Students</p>
+            <strong>{{ inactive_students }}</strong>
+            <small>Need attention</small>
+        </article>
+        <article class="stat-card">
+            <span class="stat-icon purple">▣</span>
+            <p>Total Courses</p>
+            <strong>{{ total_courses }}</strong>
+            <small>Available courses</small>
+        </article>
+    </section>
+
+    <section class="panel quick-panel">
+        <div class="section-heading">
+            <div><h2>Quick Actions</h2><p>Common tasks you might want to perform</p></div>
+        </div>
+        <div class="quick-grid">
+            <a class="quick-card" href="{% url 'student-list' %}">
+                <span class="quick-icon blue">♙</span>
+                <strong>View All Students</strong>
+                <small>Browse and manage student records</small>
+                <span class="quick-arrow">→</span>
+            </a>
+            <a class="quick-card" href="{% url 'student-add' %}">
+                <span class="quick-icon green">♧</span>
+                <strong>Add New Student</strong>
+                <small>Register a new student</small>
+                <span class="quick-arrow">→</span>
+            </a>
+            <a class="quick-card" href="{% url 'course-list' %}">
+                <span class="quick-icon purple">▣</span>
+                <strong>Manage Courses</strong>
+                <small>View and edit course information</small>
+                <span class="quick-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <section class="panel recent-panel">
+        <div class="section-heading">
+            <div><h2>Recently added students</h2><p>Your latest student records</p></div>
+            <a class="text-link" href="{% url 'student-list' %}">View all →</a>
+        </div>
+        {% if recent_students %}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Student</th><th>Email</th><th>Courses</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for student in recent_students %}
+                            <tr>
+                                <td><strong>{{ student.full_name }}</strong></td>
+                                <td>{{ student.email }}</td>
+                                <td>{{ student.courses.count }}</td>
+                                <td><span class="status-badge {{ student.status }}">{{ student.get_status_display }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-note">No student records yet. <a href="{% url 'student-add' %}">Add your first student</a>.</div>
+        {% endif %}
+    </section>
+{% endblock %}

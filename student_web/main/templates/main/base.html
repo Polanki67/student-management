@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Student Management{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/student_manager.css' %}">
+    <link rel="stylesheet" href="{% static 'main/css/school_assistant.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="{% url 'dashboard' %}">
+                <span class="brand-mark">SMS</span>
+                <span><strong>Student Management System</strong><small>Manage your students efficiently</small></span>
+            </a>
+            <div class="header-right">
+                {% if user.is_authenticated %}
+                    <span class="user-greeting"><span class="user-avatar">{{ user.username|first|upper }}</span><span>{{ user.get_short_name|default:user.username }}</span></span>
+                    <a class="admin-link" href="{% url 'profile' %}">Profile</a>
+                    <a class="admin-link" href="{% url 'admin:index' %}">Admin</a>
+                    <form class="logout-form" method="post" action="{% url 'admin:logout' %}">
+                        {% csrf_token %}
+                        <button class="logout-button" type="submit">Sign out</button>
+                    </form>
+                {% else %}
+                    <a class="admin-link" href="{% url 'admin:login' %}">Sign in</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+            <a href="{% url 'student-list' %}" class="{% if 'student' in request.resolver_match.url_name %}active{% endif %}">Students</a>
+            <a href="{% url 'student-add' %}" class="{% if request.resolver_match.url_name == 'student-add' %}active{% endif %}">Add Student</a>
+            <a href="{% url 'course-list' %}" class="{% if 'course' in request.resolver_match.url_name %}active{% endif %}">Courses</a>
+        </nav>
+
+        {% if messages %}
+            <div class="messages">
+                {% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span><span class="footer-mark">✦</span> Student Management System</span>
+        <span>Made for better learning</span>
+    </footer>
+    {% include 'main/partials/school_assistant_widget.html' %}
+    <script defer src="{% static 'main/js/interactions.js' %}"></script>
+    <script defer src="{% static 'main/js/school_assistant.js' %}"></script>
+</body>
+</html>

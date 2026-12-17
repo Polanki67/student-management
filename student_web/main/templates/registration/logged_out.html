@@ -1,0 +1,61 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ff">
+    <title>Signed out | Student Management</title>
+    <link rel="stylesheet" href="{% static 'main/css/student_manager.css' %}">
+</head>
+<body class="login-page logout-page">
+    <main class="login-layout logout-layout">
+        <section class="login-card logout-card" aria-labelledby="logout-title">
+            <a class="brand login-brand" href="{% url 'admin:login' %}">
+                <span class="brand-mark">SMS</span>
+                <span><strong>Student Management</strong><small>Your school, in sync.</small></span>
+            </a>
+
+            <div class="logout-status" role="status">
+                <span class="logout-status-mark" aria-hidden="true">✓</span>
+                Session ended safely
+            </div>
+
+            <div class="login-intro">
+                <p class="eyebrow">Until next time</p>
+                <h1 id="logout-title">You are signed out.</h1>
+                <p>Your session has been securely closed. Your school records are still saved and ready when you return.</p>
+            </div>
+
+            <a class="button button-primary login-submit logout-login-link" href="{% url 'admin:login' %}">
+                <span>Sign in again</span><span aria-hidden="true">→</span>
+            </a>
+            <p class="logout-help">Signing out helps keep your account safe on shared devices.</p>
+            <p class="login-footnote"><span aria-hidden="true">✦</span> We will be here when you are ready.</p>
+        </section>
+
+        <aside class="login-aside logout-aside" aria-label="Signed out confirmation">
+            <div class="login-orbit orbit-one"></div>
+            <div class="login-orbit orbit-two"></div>
+            <div class="login-aside-content logout-aside-content">
+                <span class="aside-kicker">All done for now</span>
+                <div class="logout-art" aria-hidden="true">
+                    <span class="logout-art-ring"></span>
+                    <span class="logout-art-core">
+                        <svg class="logout-art-check" viewBox="0 0 48 48" focusable="false">
+                            <path d="m12 25 8 8 17-18"></path>
+                        </svg>
+                    </span>
+                    <span class="logout-art-spark">✦</span>
+                </div>
+                <h2>See you again<br>soon.</h2>
+                <p>Your next visit is just one sign-in away. Everything is waiting right where you left it.</p>
+                <div class="logout-side-note">
+                    <span class="logout-side-dot" aria-hidden="true"></span>
+                    <span><strong>Session closed</strong><br>Your account is protected</span>
+                </div>
+            </div>
+        </aside>
+    </main>
+</body>
+</html>

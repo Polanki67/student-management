@@ -1,0 +1,17 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Delete Student | Student Management{% endblock %}
+
+{% block content %}
+    <section class="confirm-panel panel">
+        <span class="confirm-icon">!</span>
+        <p class="eyebrow">Remove record</p>
+        <h1>Delete {{ object.full_name }}?</h1>
+        <p>This will permanently delete this student record. The student’s course enrollments will also be removed.</p>
+        <form method="post" class="form-actions centered-actions">
+            {% csrf_token %}
+            <button class="button button-danger" type="submit">Yes, delete student</button>
+            <a class="button button-secondary" href="{% url 'student-list' %}">Cancel</a>
+        </form>
+    </section>
+{% endblock %}
